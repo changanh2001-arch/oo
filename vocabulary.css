@@ -1,0 +1,165 @@
+/* ===================================================================
+   VOCABULARY VIEW STYLES
+   =================================================================== */
+
+.vocab-toolbar {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+.topic-chip {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.topic-chip:hover { border-color: var(--color-text-faint); color: var(--color-text); }
+.topic-chip.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #1A1208;
+}
+
+.vocab-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.flashcard-counter {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--color-text-faint);
+}
+
+.flashcard-scene {
+  width: 100%;
+  max-width: 480px;
+  height: 280px;
+  perspective: 1200px;
+}
+
+.flashcard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-slow) var(--ease-out);
+  cursor: pointer;
+}
+.flashcard.is-flipped { transform: rotateY(180deg); }
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-5);
+  gap: var(--space-3);
+}
+.flashcard-front {
+  background: var(--color-bg-elevated);
+}
+.flashcard-back {
+  background: linear-gradient(160deg, var(--color-accent-dim), var(--color-bg-elevated));
+  transform: rotateY(180deg);
+}
+
+.flashcard-topic-tag {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+}
+
+.flashcard-word {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+}
+.flashcard-ipa {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-size: var(--fs-md);
+}
+.flashcard-pos {
+  font-size: var(--fs-xs);
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.flashcard-hint {
+  font-size: var(--fs-xs);
+  color: var(--color-text-faint);
+  position: absolute;
+  bottom: var(--space-4);
+}
+
+.flashcard-meaning {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--color-success);
+}
+.flashcard-example {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+  max-width: 38ch;
+}
+
+.flashcard-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.flashcard-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.flashcard-nav-btn:hover { border-color: var(--color-text-faint); }
+.flashcard-nav-btn svg { width: 18px; height: 18px; }
+
+/* --- Lưới danh sách từ vựng (chế độ xem nhanh) --- */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+.vocab-grid-item {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-bg-elevated);
+}
+.vocab-grid-word { font-weight: 700; font-size: var(--fs-md); margin-bottom: var(--space-1); }
+.vocab-grid-ipa { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--color-accent); margin-bottom: var(--space-2); }
+.vocab-grid-meaning { font-size: var(--fs-sm); color: var(--color-text-muted); }
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-text-faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+  display: block;
+}

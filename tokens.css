@@ -1,0 +1,79 @@
+/* ===================================================================
+   DESIGN TOKENS — TOEIC Studio
+   Bảng màu: "phòng luyện thi" — trầm, tập trung, có điểm nhấn sống động
+   =================================================================== */
+
+:root {
+  /* --- Màu nền & bề mặt --- */
+  --color-bg: #161B22;            /* nền chính: xanh than rất đậm */
+  --color-bg-elevated: #1F2733;   /* thẻ, panel nổi lên */
+  --color-bg-elevated-2: #28323F; /* hover / panel lồng nhau */
+  --color-border: #34404E;        /* viền hairline */
+  --color-border-soft: #283038;   /* viền mờ hơn */
+
+  /* --- Màu chữ --- */
+  --color-text: #EDEFF2;          /* chữ chính */
+  --color-text-muted: #9BA7B4;    /* chữ phụ */
+  --color-text-faint: #6B7785;    /* chữ rất phụ, placeholder */
+
+  /* --- Màu điểm nhấn --- */
+  --color-accent: #FF8552;        /* cam san hô — phát âm, ghi âm, hành động chính */
+  --color-accent-dim: #4A2E20;    /* nền mờ của accent */
+  --color-success: #4ECDC4;       /* xanh ngọc — đúng, tiến bộ, hoàn thành */
+  --color-success-dim: #1A3A37;
+  --color-warning: #F4C95D;       /* vàng — cảnh báo, gần đúng */
+  --color-warning-dim: #3D3315;
+  --color-danger: #E8604C;        /* đỏ cam — sai, cần sửa */
+  --color-danger-dim: #3D2420;
+
+  /* --- Typography --- */
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.25rem;
+  --fs-3xl: 3rem;
+
+  /* --- Khoảng cách --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* --- Bo góc --- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* --- Bóng đổ --- */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.25);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.35);
+  --shadow-glow-accent: 0 0 32px rgba(255,133,82,0.25);
+  --shadow-glow-success: 0 0 32px rgba(78,205,196,0.25);
+
+  /* --- Chuyển động --- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur-base: 280ms;
+  --dur-slow: 480ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

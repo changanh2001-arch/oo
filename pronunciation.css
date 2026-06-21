@@ -1,0 +1,234 @@
+/* ===================================================================
+   PRONUNCIATION VIEW STYLES
+   =================================================================== */
+
+.pron-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .pron-layout { grid-template-columns: 1fr; }
+}
+
+/* --- Danh sách từ/câu để chọn --- */
+.pron-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: var(--space-1);
+}
+
+.pron-list-item {
+  text-align: left;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-bg-elevated);
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+.pron-list-item:hover { background: var(--color-bg-elevated-2); }
+.pron-list-item.is-active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-dim);
+}
+.pron-list-item-text {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-1);
+}
+.pron-list-item-level {
+  font-size: var(--fs-xs);
+  color: var(--color-text-faint);
+  font-family: var(--font-mono);
+}
+
+/* --- Panel luyện tập chính --- */
+.pron-practice-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.pron-target {
+  text-align: center;
+  padding: var(--space-6) var(--space-5);
+}
+.pron-target-text {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--space-2);
+}
+.pron-target-ipa {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+  font-size: var(--fs-md);
+  margin-bottom: var(--space-3);
+}
+.pron-target-tip {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  max-width: 52ch;
+  margin: 0 auto;
+}
+
+/* --- Khu vực thu âm với waveform --- */
+.pron-record-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-bg-elevated-2);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-soft);
+}
+
+.waveform {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 64px;
+  width: 100%;
+  max-width: 380px;
+}
+.waveform-bar {
+  width: 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  height: 8px;
+  transition: height 120ms ease-out, background 200ms ease-out;
+}
+.waveform.is-recording .waveform-bar {
+  background: var(--color-accent);
+  animation: wave-bounce 900ms ease-in-out infinite;
+}
+.waveform.is-recording .waveform-bar:nth-child(odd) { animation-duration: 700ms; }
+.waveform.is-recording .waveform-bar:nth-child(3n) { animation-duration: 1100ms; }
+.waveform.is-recording .waveform-bar:nth-child(4n) { animation-delay: 150ms; }
+.waveform.is-recording .waveform-bar:nth-child(5n) { animation-delay: 300ms; }
+
+@keyframes wave-bounce {
+  0%, 100% { height: 8px; }
+  50% { height: 48px; }
+}
+
+.record-btn {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  flex-shrink: 0;
+}
+.record-btn:hover { transform: scale(1.05); }
+.record-btn:active { transform: scale(0.95); }
+.record-btn svg { width: 28px; height: 28px; color: #1A1208; }
+.record-btn.is-recording {
+  background: var(--color-danger);
+  animation: pulse-ring 1.4s ease-out infinite;
+}
+.record-btn.is-recording svg { color: white; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(232,96,76,0.5); }
+  70% { box-shadow: 0 0 0 18px rgba(232,96,76,0); }
+  100% { box-shadow: 0 0 0 0 rgba(232,96,76,0); }
+}
+
+.record-status {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  min-height: 1.4em;
+}
+
+/* --- Kết quả chấm điểm --- */
+.pron-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-soft);
+  animation: fadeIn var(--dur-base) var(--ease-out);
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+.score-ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+}
+.score-ring svg { transform: rotate(-90deg); }
+.score-ring-bg { fill: none; stroke: var(--color-bg-elevated-2); stroke-width: 8; }
+.score-ring-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--dur-slow) var(--ease-out);
+}
+.score-ring-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.score-details { flex: 1; }
+.score-verdict { font-size: var(--fs-md); font-weight: 700; margin-bottom: var(--space-1); }
+.score-transcript {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.word-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.word-chip {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  font-family: var(--font-mono);
+}
+.word-chip.is-matched { background: var(--color-success-dim); color: var(--color-success); }
+.word-chip.is-unmatched { background: var(--color-danger-dim); color: var(--color-danger); }
+
+.pron-actions {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.browser-warning {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4);
+  background: var(--color-warning-dim);
+  border: 1px solid rgba(244,201,93,0.3);
+  border-radius: var(--radius-md);
+  color: var(--color-warning);
+  font-size: var(--fs-sm);
+}
